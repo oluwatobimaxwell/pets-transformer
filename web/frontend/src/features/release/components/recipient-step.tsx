@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { HStack, Stack, Text } from '@chakra-ui/react'
 import { Info } from 'lucide-react'
+import { IS_DEMO } from '@/shared/utils/demo'
 import type { ReleaseDraftApi } from '../hooks/use-release-draft'
 import { initialRecipientMode, RECIPIENT_MODES, type RecipientMode } from '../utils/recipient-modes'
 import { ChoiceCards } from './choice-cards'
@@ -41,8 +42,16 @@ export function RecipientStep({ api }: RecipientStepProps) {
             <ScenarioList dataset={dataset.name} chosen={draft.scenarioId} onChoose={chooseScenario} />
           </Stack>
         ) : (
-          <CustomScenarioForm dataset={dataset} custom={draft.custom} onChange={api.updateCustom} onAddQuestion={api.addQuestion}
-            onChangeQuestion={api.changeQuestion} onRemoveQuestion={api.removeQuestion} />
+          <Stack gap="4">
+            {IS_DEMO && (
+              <HStack gap="2.5" textStyle="sm" color="fg.muted" align="start">
+                <Info size={16} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
+                <Text>You can fill this in, but the online demo only replays the recorded challenge scenarios. Run it locally to release data with your own scenario.</Text>
+              </HStack>
+            )}
+            <CustomScenarioForm dataset={dataset} custom={draft.custom} onChange={api.updateCustom} onAddQuestion={api.addQuestion}
+              onChangeQuestion={api.changeQuestion} onRemoveQuestion={api.removeQuestion} />
+          </Stack>
         )}
       </div>
     </Stack>

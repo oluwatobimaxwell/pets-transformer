@@ -12,6 +12,15 @@ export function transformPhase(run: RunOut, preview: PreviewOut | undefined): Tr
   return preview.columns.some((column) => column.after) ? 'checking' : 'protecting'
 }
 
+/** Where the gate stands from its own events alone, for the online demo, which has no rows to preview. */
+export function eventPhase(run: RunOut): TransformPhase {
+  if (isAnswerRun(run.events)) return 'answers'
+  if (statusWord(run.status).finished) return 'decided'
+  const reached = (stage: string) => run.events.some((event) => event.stage === stage)
+  if (reached('verify')) return 'checking'
+  return reached('tune') || reached('transform') ? 'protecting' : 'reading'
+}
+
 const PHASE_WORDS: Record<Exclude<TransformPhase, 'decided'>, { title: string; says: string }> = {
   reading: { title: 'Reading the columns', says: 'Detect labels every column. Select then keeps only what the questions need.' },
   protecting: { title: 'Tuning the protection', says: 'Each column that leaves has its technique. The gate searches for the lightest settings that still answer the questions.' },

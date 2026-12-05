@@ -1,4 +1,5 @@
 import type { EvidenceOut } from '@/api/generated'
+import { IS_DEMO } from '@/shared/utils/demo'
 
 export const EVIDENCE_TABS = ['overview', 'usefulness', 'privacy', 'columns', 'gate', 'records'] as const
 export type EvidenceTab = (typeof EVIDENCE_TABS)[number]
@@ -16,7 +17,8 @@ export function evidenceTabs(evidence: EvidenceOut) {
     gate: evidence.attempts.at(-1)?.checks.length ?? 0,
     records: evidence.records.tables.length,
   }
-  return EVIDENCE_TABS.map((value) => ({ value, label: LABELS[value], count: counts[value] }))
+  // The online demo publishes no data rows, so it has no Records tab.
+  return EVIDENCE_TABS.filter((value) => !(IS_DEMO && value === 'records')).map((value) => ({ value, label: LABELS[value], count: counts[value] }))
 }
 
 export function isEvidenceTab(value: string | null): value is EvidenceTab {

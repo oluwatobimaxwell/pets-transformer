@@ -4,7 +4,8 @@ import { ArrowRight, RotateCcw } from 'lucide-react'
 import type { RunOut } from '@/api/generated'
 import { useRunPreview } from '../hooks/use-run-preview'
 import { statusWord } from '../utils/status-words'
-import { phaseWords, transformPhase } from '../utils/transform-phase'
+import { IS_DEMO } from '@/shared/utils/demo'
+import { eventPhase, phaseWords, transformPhase } from '../utils/transform-phase'
 import { TransformSkeleton } from './transform-skeleton'
 import { TransformTable } from './transform-table'
 
@@ -14,9 +15,9 @@ import { TransformTable } from './transform-table'
  */
 export function TransformPanel({ run }: { run: RunOut }) {
   const word = statusWord(run.status)
-  const { data: preview } = useRunPreview(run.id, word.finished)
+  const { data: preview } = useRunPreview(run.id, word.finished, !IS_DEMO)
   const [replay, setReplay] = useState(0)
-  const phase = transformPhase(run, preview)
+  const phase = IS_DEMO ? eventPhase(run) : transformPhase(run, preview)
   const words = phaseWords(phase, run.status)
   const hasRows = Boolean(preview?.columns.length)
   const turned = Boolean(preview?.columns.some((column) => column.after))
@@ -53,7 +54,11 @@ export function TransformPanel({ run }: { run: RunOut }) {
           </HStack>
         )}
       </Flex>
-      {phase !== 'answers' && (hasRows && preview ? <TransformTable preview={preview} replay={replay} scanning={phase === 'protecting'} /> : <TransformSkeleton />)}
+      {phase !== 'answers' && (hasRows && preview ? <TransformTable preview={preview} replay={replay} scanning={phase === 'protecting'} /> : IS_DEMO ? (
+        <Text textStyle="sm" color="fg.muted" px={{ base: '4', md: '5' }} py="5">
+          The online demo publishes no data rows. In the full app, the first rows of the main table turn from original to protected here as the gate works.
+        </Text>
+      ) : <TransformSkeleton />)}
       {hasRows && preview && (
         <Text textStyle="xs" color="fg.muted" px={{ base: '4', md: '5' }} py="3" borderTopWidth="1px" borderColor="border" bg="bg.subtle">
           The first {preview.rows} rows of <Text as="span" fontFamily="mono">{preview.table}</Text>, the table with the most columns that leave.{' '}

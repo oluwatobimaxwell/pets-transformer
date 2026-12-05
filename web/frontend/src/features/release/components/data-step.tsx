@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { HStack, Stack } from '@chakra-ui/react'
+import { Box, HStack, Stack, Text } from '@chakra-ui/react'
 import type { DatasetOut } from '@/api/generated'
 import { listSamplesOptions } from '@/api/generated/@tanstack/react-query.gen'
 import { CubeSpinner } from '@/shared/components/motion/cube-spinner'
 import { StatusAlert } from '@/shared/components/status-alert'
 import { useApiQuery } from '@/shared/hooks/use-api-query'
+import { IS_DEMO, RUN_LOCALLY_URL } from '@/shared/utils/demo'
 import { useRegisterData } from '../hooks/use-register-data'
 import { DATA_SOURCES, type DataSource } from '../utils/data-sources'
 import { ChoiceCards } from './choice-cards'
@@ -51,7 +52,16 @@ export function DataStep({ onRegistered, chosen }: DataStepProps) {
       <div key={source} className="stagger">
         {source === 'sample'
           ? <SampleTable onChoose={chooseSample} disabled={isBusy} chosen={chosen} onUploadInstead={() => setSource('upload')} />
-          : <UploadBox onUpload={uploadFiles} disabled={isBusy} />}
+          : IS_DEMO ? (
+            <Stack gap="2" p={{ base: '4', md: '5' }} rounded="l3" borderWidth="1px" borderColor="border" bg="bg.panel">
+              <Text fontWeight="semibold">Uploads need the full app</Text>
+              <Text textStyle="sm" color="fg.muted">
+                The online demo replays recorded runs of the challenge datasets. To protect your own CSV files,{' '}
+                <Box asChild color="accent.fg" textDecoration="underline"><a href={RUN_LOCALLY_URL} target="_blank" rel="noreferrer">run PETs Transformer locally</a></Box>,
+                where your files never leave your machine.
+              </Text>
+            </Stack>
+          ) : <UploadBox onUpload={uploadFiles} disabled={isBusy} />}
       </div>
     </Stack>
   )

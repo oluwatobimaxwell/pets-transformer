@@ -65,7 +65,7 @@ export function SampleTable({ onChoose, disabled, onUploadInstead, chosen }: Sam
                 </Table.Cell>
                 <Table.Cell hideBelow="sm" color="fg.muted">{domain.label}</Table.Cell>
                 <Table.Cell textAlign="end" fontFamily="mono">{sample.tables.length}</Table.Cell>
-                <Table.Cell textAlign="end" fontFamily="mono" hideBelow="sm" whiteSpace="nowrap">{sample.size_mb} MB</Table.Cell>
+                <Table.Cell textAlign="end" fontFamily="mono" hideBelow="sm" whiteSpace="nowrap">{sample.size_mb ? `${sample.size_mb} MB` : '–'}</Table.Cell>
                 <Table.Cell textAlign="end">
                   <Button size="sm" variant="outline" disabled={disabled} onClick={() => onChoose(sample.name)} aria-label={`Use ${sample.name}, ${domain.label}`}>
                     Use<ArrowRight aria-hidden="true" />

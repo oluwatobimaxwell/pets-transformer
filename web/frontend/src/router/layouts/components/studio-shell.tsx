@@ -6,6 +6,7 @@ import { listSamplesOptions } from '@/api/generated/@tanstack/react-query.gen'
 import { BootLoader } from '@/shared/components/boot-loader'
 import { useApiQuery } from '@/shared/hooks/use-api-query'
 import { useOnline } from '@/shared/hooks/use-online'
+import { SCREEN_HEIGHT } from '@/shared/utils/demo'
 import { StudioRail } from '@/features/release'
 import { pageOrder } from '../utils/page-order'
 import { StudioTopBar } from './studio-top-bar'
@@ -49,11 +50,11 @@ export function StudioShell() {
         <BootLoader ready={ready} error={health.errorMessage ?? (health.isError ? 'The API did not answer.' : null)}
           retrying={health.isFetching} onRetry={() => void health.refetch()} />
       )}
-      <Grid ref={shell} templateColumns={{ base: 'minmax(0, 1fr)', lg: '300px minmax(0, 1fr)' }} h="100dvh">
-        <Box hideBelow="lg" minH="0" h="100dvh">
+      <Grid ref={shell} templateColumns={{ base: 'minmax(0, 1fr)', lg: '300px minmax(0, 1fr)' }} h={SCREEN_HEIGHT}>
+        <Box hideBelow="lg" minH="0" h={SCREEN_HEIGHT}>
           <StudioRail />
         </Box>
-        <Flex direction="column" minW="0" minH="0" h="100dvh">
+        <Flex direction="column" minW="0" minH="0" h={SCREEN_HEIGHT}>
           <StudioTopBar />
           <Box as="main" ref={main} id="main" tabIndex={-1} flex="1" overflowY="auto" outline="none">
             <Box maxW="6xl" mx="auto" px={{ base: '4', md: '8' }} py={{ base: '6', md: '8' }}>

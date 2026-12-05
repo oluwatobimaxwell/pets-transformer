@@ -9,4 +9,5 @@ import { createBrowserRouter } from 'react-router-dom'
 import { routes } from './routes'
 
 export { Path, buildPath } from './paths'
-export const router = createBrowserRouter(routes)
+// The app's own folder: `/` locally, `/<repository>/` on GitHub Pages.
+export const router = createBrowserRouter(routes, { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' })
